@@ -1,0 +1,49 @@
+# Tyre Curing DRL - Default Configuration
+# =========================================
+
+# Environment settings
+env:
+  max_steps: 200
+  target_cure_degree: 0.95
+  target_temp: 160.0  # Celsius
+  target_pressure: 15.0  # bar
+  
+  # Reward weights (should sum to ~1.0)
+  energy_weight: 0.3    # Importance of energy efficiency
+  time_weight: 0.2      # Importance of faster cycles
+  quality_weight: 0.5   # Importance of cure quality
+
+# Training settings
+training:
+  algorithm: "sac"  # Options: sac, ppo, td3
+  total_timesteps: 100000
+  
+  # SAC-specific hyperparameters
+  learning_rate: 0.0003
+  buffer_size: 100000
+  batch_size: 256
+  gamma: 0.99           # Discount factor
+  tau: 0.005            # Soft update coefficient
+  ent_coef: "auto"      # Entropy coefficient (auto-tuned)
+  
+  # Training logistics
+  n_envs: 4             # Parallel environments
+  seed: 42
+  
+  # Evaluation settings
+  eval_freq: 5000       # Steps between evaluations
+  n_eval_episodes: 10   # Episodes per evaluation
+  checkpoint_freq: 10000
+
+# Logging
+logging:
+  tensorboard: true
+  wandb: false
+  wandb_project: "tyre-curing-drl"
+  log_interval: 100
+
+# Evaluation settings  
+evaluation:
+  n_episodes: 100
+  deterministic: true
+  compare_baselines: true
