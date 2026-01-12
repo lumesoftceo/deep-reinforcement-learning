@@ -5,6 +5,8 @@
 
 A proof-of-concept demonstrating how Deep Reinforcement Learning (DRL) can optimize the tyre vulcanization/curing process for energy efficiency, cycle time reduction, and quality consistency.
 
+**Industry Application**: Tyre Manufacturing | **Technology**: Deep RL (SAC/PPO) | **Framework**: Gymnasium + Stable-Baselines3
+
 ## 🎯 Business Problem
 
 Tyre curing (vulcanization) is one of the most energy-intensive steps in tyre manufacturing:
@@ -68,7 +70,7 @@ tyre-curing-drl/
 ### Installation
 
 ```bash
-git clone https://github.com/lumesoftceo/deep-reinforcement-learning.git
+git clone https://github.com/lume-software/tyre-curing-drl.git
 cd tyre-curing-drl
 pip install -r requirements.txt
 pip install -e .
@@ -126,7 +128,7 @@ Training curves and comparison plots are generated in `results/` after training.
 
 ## 🏭 Deployment Considerations
 
-For production deployment :
+For production deployment at manufacturing facilities:
 1. **Digital Twin Integration**: Connect to plant historian for real process data
 2. **Safety Constraints**: Add hard limits on temperature/pressure
 3. **Gradual Rollout**: Shadow mode → Single press → Plant-wide
